@@ -15,3 +15,8 @@ __pycache__
 .venv
 .venv.*
 venv
+
+# Terraform state is local to the maintainer's machine and backed up by hand
+.terraform/
+.terraform.tfstate.lock.info
+terraform.tfstate*
