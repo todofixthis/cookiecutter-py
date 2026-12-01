@@ -1,9 +1,10 @@
 ---
-status: Accepted
+status: Superseded
 date: 2026-11-17
 scope: [.github/workflows/, AGENTS.md, CHANGELOG.md, pyproject.toml, scripts/release_notes.py, test/test_release_notes.py]
 summary: Never tag by hand; every push to `main` is a release, which a workflow tags with the top CHANGELOG.md entry's bare-semver version as an unsigned annotated tag made with its own token, failing if that version already tags another commit, and publishes a matching GitHub Release; its `release-check` job on PRs into `main` stays outside `gate` and is required on `main` alone (ADR 018); `## ` headings in CHANGELOG.md are release entries only, and the version is not read from the release PR or a manual dispatch.
 revisit-when: Something that consumes this template starts verifying tag signatures; protecting tags needs a ruleset the workflow's token can't satisfy; a change needs to reach `main` other than by merging `develop`; a release needs to commit to `main` a file change `develop` lacks; a workflow needs to run when a release tag or GitHub Release is created.
+superseded-by: 28
 ---
 
 # 017: Tag Releases from the Changelog in CI

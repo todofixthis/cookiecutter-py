@@ -2,14 +2,19 @@
 .claude/worktrees/
 
 # Byte-compiled / optimized / DLL files
-__pycache__
 *.pyc
+__pycache__
 
 # Linting cache
 .ruff_cache
 
 # Pytest cache
 .pytest_cache
+
+# Terraform state is local to the maintainer's machine and backed up by hand
+.terraform.tfstate.lock.info
+.terraform/
+terraform.tfstate*
 
 # Virtual environments
 .venv
