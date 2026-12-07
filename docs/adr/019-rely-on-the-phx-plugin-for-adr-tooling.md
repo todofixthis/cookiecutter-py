@@ -112,8 +112,18 @@ switches the hooks off.
   can be superseded by deferring here; filters-iso's 004 and filters-django's
   002 can drop their restatements. filters-pydantic's 007 can give way when it
   adopts the template.
-- An agent in a harness other than Claude Code gets no session hooks; it
-  meets the conventions only through AGENTS.md, the skill and CI.
+- This decision assumes this repository and every generated project are
+  worked on in Claude Code. The phx plugin is adding OpenCode and Pi
+  (phx-claude-siat's ADRs 036 and 037): its hooks run there through a shim,
+  and where they can't, the skill falls back to running the tool by hand. The
+  plugin also plans an init command which, for a project on those harnesses,
+  directs the agent to add a pre-commit hook regenerating the index. In this
+  repository or a generated project, decline that step: this decision forbids
+  any pre-commit hook running ADR tooling, and a regenerating hook at the pin
+  rewrites an index a newer session's tool just wrote, the fight over the
+  index that Options 2 and 3 describe. Work in another harness does not by
+  itself fire `revisit-when`: its condition is ADRs routinely authored where
+  none of the plugin's hooks run, so that CI is the first check they meet.
 - The gap between a plugin release and the pin stays short only while
   phx-claude-siat's `main` carries only releases, which ADR 018 already
   watches.
