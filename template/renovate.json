@@ -42,6 +42,22 @@
   },
   "packageRules": [
     {
+      "description": "Wait three days before offering any update, so a hijacked release is likely caught first. An update whose source gives no release date is offered with a Dependency Dashboard warning rather than held forever (ADR 029 in todofixthis/cookiecutter-py).",
+      "matchPackageNames": ["*"],
+      "minimumReleaseAge": "3 days",
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    },
+    {
+      "description": "Don't delay lockfile maintenance or updates with no single release, such as pins and rollbacks, as Renovate's own npm and PyPI presets don't (ADR 029 in todofixthis/cookiecutter-py).",
+      "matchUpdateTypes": ["bump", "lockFileMaintenance", "lockfileUpdate", "pin", "replacement", "rollback"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Offer todofixthis's own template releases at once: copier reads them from git tags, which carry no release date (ADR 029 in todofixthis/cookiecutter-py).",
+      "matchPackageNames": ["/todofixthis\\/cookiecutter-/"],
+      "minimumReleaseAge": null
+    },
+    {
       "description": "Never bump Python: an agent session rotates it with the rotate-python-versions skill, which also removes compat code (ADR 015 in todofixthis/cookiecutter-py).",
       "enabled": false,
       "matchDepNames": ["python"]
@@ -69,5 +85,6 @@
         "* 0-3 1 * *"
       ]
     }
-  ]
+  ],
+  "rebaseWhen": "behind-base-branch"
 }
