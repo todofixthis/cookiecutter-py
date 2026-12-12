@@ -113,6 +113,10 @@ Place comments on the line preceding the code they document, not as trailing com
 - Do not list individual files; list high-level directories so the agent knows where to look.
 - Aim for concise style that optimises token count without sacrificing clarity.
 
+## Sibling template
+
+todofixthis/cookiecutter-browser-plugin, a cookiecutter template for browser extensions, follows this template's conventions by hand, lagging while nothing is generated from it (its ADR 013). Every convention is shared except those of the generated project's own language and build tool (Python, hatchling and the template's Python tooling) and those that depend on copier, which cookiecutter-browser-plugin can't follow until it moves to copier. The rest are shared: CI's `gate`, Renovate config, the ADR and agent workflow, GitHub settings, commit and branch practice, and this repo's own Python harness all count. When a PR here changes a shared convention, say in its description whether cookiecutter-browser-plugin needs the same change; if you can't read that repo, say so and name the convention changed. Don't change that repo from here unless asked. `docs/backlog/build-a-drift-audit-skill.md` covers finding the ports that slip.
+
 ## Branches
 
 - `main` — releases only; merge from `develop` via PR

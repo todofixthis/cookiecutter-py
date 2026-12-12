@@ -63,7 +63,7 @@
       "matchDepNames": ["python"]
     },
     {
-      "description": "Never bump the GitHub provider's major: the todofixthis Terraform module owns that constraint, so a new major arrives through a module release (ADR 001 in todofixthis/terraform-github-repository; ADR 025 in todofixthis/cookiecutter-py).",
+      "description": "Never bump the GitHub provider's major: the todofixthis Terraform module owns that constraint, so a new major arrives through a module release (ADR 008 in todofixthis/terraform-github-repository; ADR 025 in todofixthis/cookiecutter-py).",
       "enabled": false,
       "matchPackageNames": ["integrations/github"],
       "matchUpdateTypes": ["major"]

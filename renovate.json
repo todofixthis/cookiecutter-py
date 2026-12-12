@@ -63,7 +63,7 @@
       "matchDepNames": ["python"]
     },
     {
-      "description": "Never bump the GitHub provider's major, in the template or in this repo's own infra/github/ (ADR 027): the todofixthis Terraform module owns that constraint, so a new major arrives with a module release, raised alongside the module pin (ADR 025; ADR 001 in todofixthis/terraform-github-repository).",
+      "description": "Never bump the GitHub provider's major, in the template or in this repo's own infra/github/ (ADR 027): the todofixthis Terraform module owns that constraint, so a new major arrives with a module release, raised alongside the module pin (ADR 025; ADR 008 in todofixthis/terraform-github-repository).",
       "enabled": false,
       "matchPackageNames": ["integrations/github"],
       "matchUpdateTypes": ["major"]
