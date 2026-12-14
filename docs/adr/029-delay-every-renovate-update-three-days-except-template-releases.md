@@ -1,9 +1,10 @@
 ---
-status: Accepted
+status: Superseded
 date: 2026-12-11
 scope: [renovate.json, template/renovate.json]
 summary: Renovate offers every update only once its release is three days old, through a catch-all package rule with `minimumReleaseAgeBehaviour` set to `timestamp-optional`, exempting the update types Renovate's own presets exempt and releases of todofixthis's cookiecutter-* templates, not a rule listing datasources; and rebases its PRs whenever they fall behind the base branch (`rebaseWhen` set explicitly, not left at `auto`).
 revisit-when: Renovate changes how `timestamp-optional` treats an update with no release date; Renovate's github-tags datasource starts dating a tag by when it was pushed; a held update a project needed sooner turns up in a weekly dependency review.
+superseded-by: 30
 ---
 
 # 029: Delay Every Renovate Update Three Days Except Template Releases
