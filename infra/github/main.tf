@@ -21,7 +21,7 @@ provider "github" {
 # adoption step says: it alone requires release-check on main (ADRs 018 and
 # 027)
 module "repository" {
-  source = "github.com/todofixthis/terraform-github-repository?ref=v1.2.0"
+  source = "github.com/todofixthis/terraform-github-repository?ref=v1.3.0"
 
   description = "Copier template for todofixthis Python projects"
   name        = "cookiecutter-py"
