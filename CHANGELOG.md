@@ -10,6 +10,18 @@ release workflow tags the merge commit from the top entry, with `X.Y.Z: <theme>`
 changes as the tag's annotation, and publishes a GitHub Release (ADR 017). The tag keeps
 the text as merged; a later edit here changes only what later Renovate PRs quote.
 
+## 2.2.0 - 2026-12-15
+
+Renovate's three-day delay, and module v1.3.0
+
+- `infra/github/` pins the todofixthis Terraform module at v1.3.0 ([release notes](https://github.com/todofixthis/terraform-github-repository/releases/tag/v1.3.0)), which adds a `develop_bypass_app_ids` input the template's `main.tf` doesn't set. The bump plans no changes. If Renovate's direct module bump already moved the project to v1.3.0, this line doesn't change. Otherwise, plan this update's PR by hand and apply from `develop` after it merges, as for any module update.
+- `renovate.json` waits three days after a release before offering it, so a hijacked release is likely caught first (cookiecutter-py ADR 030). As in Renovate's own npm and PyPI presets, the wait doesn't apply to lockfile maintenance, in-range lockfile updates, range bumps, pins, replacements, or rollbacks. Renovate offers an update whose source gives no release date with a Dependency Dashboard warning, rather than holding it.
+- Releases from todofixthis's own repos skip that wait. On PyPI, though, `uv lock` still holds a new `phx-*` release for three days (`exclude-newer` in `pyproject.toml`), so its Renovate PR fails to lock until then. To take one sooner, exempt it with `exclude-newer-package`, as AGENTS.md describes.
+- Renovate rebases its PRs once they fall behind the base branch. A commit on a PR's branch by anyone but Renovate stops that, so merge such a PR promptly.
+- The `release` skill's signing step stops at the first failure, with one ❌ line saying where. It signs with `RELEASE_GPG_KEY` where that's set, else with git's `user.signingkey` where `gpg.format` is unset or `openpgp`, whether or not git signs commits, else with gpg's pick of the keys under the commit email. If the key it signed with isn't published on GitHub, the ❌ line names that key's fingerprint: set `RELEASE_GPG_KEY` to the published key's fingerprint and re-run the step.
+- AGENTS.md installs a worktree's pre-commit hook in the main checkout, because git runs a worktree's hook from there. The old steps activated autohooks in the worktree, so a commit in a worktree ran no checks unless the main checkout already had the hook. AGENTS.md also copies the hook into the worktree's own git directory, where autohooks checks for it.
+- `build.yml` bumps `astral-sh/setup-uv` to v10.4.2, `actions/setup-node` to v7.2.0, and the pinned Renovate validator to 45.3.2, a new major. If this update's `gate` fails on the `renovate` job, fix what the job's log names in `renovate.json` on the PR.
+
 ## 2.1.0 - 2026-11-28
 
 Renovate config validation in CI, and module v1.2.0
