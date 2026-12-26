@@ -33,4 +33,5 @@ terraform.tfstate*
 .tox
 
 # virtualenv
+.venv
 .venv.*/

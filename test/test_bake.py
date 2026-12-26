@@ -599,6 +599,16 @@ def test_gitignore_covers_release_files(baked_project: Path, name: str) -> None:
     assert result.returncode == 0
 
 
+def test_gitignore_covers_venv_file(baked_project: Path) -> None:
+    """Git ignores a ``.venv`` file, which a ``tox`` run can leave behind."""
+    subprocess.run(["git", "init", "-q"], cwd=baked_project, check=True)
+    (baked_project / ".venv").write_text(".tox/py314")
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", ".venv"], cwd=baked_project, check=False
+    )
+    assert result.returncode == 0
+
+
 def test_without_docs_site_bakes_no_sphinx_site(baked_without_docs_site: Path) -> None:
     """Answering no to ``docs_site`` leaves out every Sphinx and ReadTheDocs file."""
     for path in (
