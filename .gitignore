@@ -17,6 +17,9 @@ __pycache__
 terraform.tfstate*
 
 # Virtual environments
+# This repository runs no tox, and the `.venv` entry covers a directory from a
+# tool that doesn't ignore its own. Don't copy the entry into
+# `template/.gitignore`, which has none on purpose (ADR 031).
 .venv
 .venv.*
 venv

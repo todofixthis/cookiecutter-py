@@ -599,21 +599,22 @@ def test_gitignore_covers_release_files(baked_project: Path, name: str) -> None:
     assert result.returncode == 0
 
 
-def test_tox_writes_no_venv_redirect_file(baked_project: Path) -> None:
+def test_tox_venv_redirect_is_off(baked_project: Path) -> None:
     """tox is told not to point a ``.venv`` redirect file at its environments."""
     with (baked_project / "pyproject.toml").open("rb") as f_in:
         data = tomllib.load(f_in)
     assert data["tool"]["tox"]["venv_redirect"] is False
 
 
-def test_gitignore_covers_venv_file(baked_project: Path) -> None:
-    """Git ignores a ``.venv`` redirect file, should a tool still write one."""
+def test_gitignore_leaves_venv_file_visible(baked_project: Path) -> None:
+    """Git doesn't ignore a ``.venv`` redirect file, so its writer gets found."""
     subprocess.run(["git", "init", "-q"], cwd=baked_project, check=True)
     (baked_project / ".venv").write_text(".tox/py314")
     result = subprocess.run(
         ["git", "check-ignore", "-q", ".venv"], cwd=baked_project, check=False
     )
-    assert result.returncode == 0
+    # 1 means "not ignored"; any other code means the check itself failed.
+    assert result.returncode == 1
 
 
 def test_without_docs_site_bakes_no_sphinx_site(baked_without_docs_site: Path) -> None:

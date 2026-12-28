@@ -33,9 +33,10 @@ terraform.tfstate*
 .tox
 
 # virtualenv
-# No trailing slash: `.venv` can be a file as well as a directory. A tool that
-# keeps its environment elsewhere may write a `.venv` file holding that
-# environment's path (a PEP 832 redirect file). `pyproject.toml` stops tox
-# writing one, and this entry covers any other tool that does.
-.venv
+# No `.venv` entry, on purpose (ADR 031 in todofixthis/cookiecutter-py). An
+# untracked `.venv` file is a PEP 832 redirect file: some tool wrote it to send
+# other tools, uv among them, to an environment of its own. Don't ignore the
+# file. Find the tool that wrote it and switch that off, as `venv_redirect` in
+# `pyproject.toml` does for tox. A `.venv` directory that uv creates needs no
+# entry, since uv writes a `.gitignore` inside it.
 .venv.*/
