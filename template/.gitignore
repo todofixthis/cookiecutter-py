@@ -33,9 +33,9 @@ terraform.tfstate*
 .tox
 
 # virtualenv
-# No trailing slash: `.venv` can be a file as well as a directory. Where the
-# project has no `.venv` directory (`UV_PROJECT_ENVIRONMENT` puts uv's
-# environment elsewhere, say), tox writes a `.venv` file holding the path of one
-# of its environments, such as `.tox/py314` (a PEP 832 redirect file).
+# No trailing slash: `.venv` can be a file as well as a directory. A tool that
+# keeps its environment elsewhere may write a `.venv` file holding that
+# environment's path (a PEP 832 redirect file). `pyproject.toml` stops tox
+# writing one, and this entry covers any other tool that does.
 .venv
 .venv.*/

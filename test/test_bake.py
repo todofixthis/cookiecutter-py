@@ -599,8 +599,15 @@ def test_gitignore_covers_release_files(baked_project: Path, name: str) -> None:
     assert result.returncode == 0
 
 
+def test_tox_writes_no_venv_redirect_file(baked_project: Path) -> None:
+    """tox is told not to point a ``.venv`` redirect file at its environments."""
+    with (baked_project / "pyproject.toml").open("rb") as f_in:
+        data = tomllib.load(f_in)
+    assert data["tool"]["tox"]["venv_redirect"] is False
+
+
 def test_gitignore_covers_venv_file(baked_project: Path) -> None:
-    """Git ignores a ``.venv`` file, which a ``tox`` run can leave behind."""
+    """Git ignores a ``.venv`` redirect file, should a tool still write one."""
     subprocess.run(["git", "init", "-q"], cwd=baked_project, check=True)
     (baked_project / ".venv").write_text(".tox/py314")
     result = subprocess.run(
