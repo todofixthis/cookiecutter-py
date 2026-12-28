@@ -1,10 +1,10 @@
 ---
 status: Archived
 date: 2026-12-28
-archived-because: A comment in template/.gitignore where the `.venv` entry would go, and one above venv_redirect in template/pyproject.toml.jinja, each name this decision and together forbid the other options, met while either file is being edited.
-scope: [template/.gitignore, template/pyproject.toml.jinja]
+archived-because: A comment in template/.gitignore and in this repository's .gitignore where the `.venv` entry would go, and one above venv_redirect in template/pyproject.toml.jinja, each name this decision and together forbid the other options, met while any of the three files is being edited.
+scope: [.gitignore, template/.gitignore, template/pyproject.toml.jinja]
 revisit-when: tox renames or removes venv_redirect, or stops honouring false; a generated project needs a .venv redirect file committed on purpose.
-summary: Generated projects set venv_redirect = false under [tool.tox] so tox writes no PEP 832 .venv redirect file, and their .gitignore deliberately has no .venv entry, so a redirect file from any source shows in git status and its writer is found and switched off rather than the file ignored.
+summary: Generated projects set venv_redirect = false under [tool.tox] so tox writes no PEP 832 .venv redirect file, and neither their .gitignore nor this repository's has a .venv entry, so a redirect file from any source shows in git status and its writer is found and switched off rather than the file ignored.
 ---
 
 # 031: Stop tox Writing a .venv Redirect File, and Leave the File Unignored
@@ -86,9 +86,12 @@ environment it creates.
   file. The first checks the configuration, not tox's behaviour.
 - If tox renames or removes `venv_redirect`, the file reappears as untracked, and the
   `.gitignore` comment leads to this ADR. The fix is the setting's new name.
-- cookiecutter-py's own `.gitignore` keeps its `.venv` entry, with a comment saying the
-  template's differs on purpose. This repository runs no tox, and the entry covers a
-  `.venv` directory made by a tool that does not ignore its own.
+- cookiecutter-py's own `.gitignore` drops its `.venv` entry for the same reason, with the
+  matching comment in its place, and a test that git does not ignore a `.venv` file
+  here. This repository runs no tox, so it needs no setting.
+- That entry also kept a `.venv` directory inside `template/` out of a bake of a dirty
+  checkout. One that uv creates still stays out, through its own `.gitignore`. One made
+  by a tool that writes no `.gitignore` is baked, and shows as untracked first.
 - A generated project that already has a `.venv` directory sees no change, because tox
   never wrote the file there.
 

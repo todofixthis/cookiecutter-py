@@ -47,9 +47,11 @@ def test_bakes_without_error(baked_project: Path) -> None:
 def test_bake_leaves_out_ignored_junk(template_repo: Path, tmp_path: Path) -> None:
     """Gitignored venvs inside template/ stay out of a bake of the dirty tree."""
     # copier bakes a dirty checkout by committing its working tree in a clone,
-    # so only .gitignore keeps a venv inside template/ out of the bake; their
-    # dangling interpreter symlinks are copied as symlinks, so they never fail
-    # the bake the way cookiecutter's copy did.
+    # so only git's ignore rules keep a venv inside template/ out of the bake;
+    # their dangling interpreter symlinks are copied as symlinks, so they never
+    # fail the bake the way cookiecutter's copy did. The root .gitignore covers
+    # `.venv.local`. It has no `.venv` entry (ADR 031), so a `.venv` stays out
+    # through the .gitignore that uv writes inside each environment it creates.
     shutil.copy2(TEMPLATE_ROOT / ".gitignore", template_repo / ".gitignore")
     subprocess.run(["git", "add", ".gitignore"], check=True, cwd=template_repo)
     subprocess.run(
@@ -60,6 +62,7 @@ def test_bake_leaves_out_ignored_junk(template_repo: Path, tmp_path: Path) -> No
         venv_bin = template_repo / "template" / venv_name / "bin"
         venv_bin.mkdir(parents=True)
         (venv_bin / "python").symlink_to("/nonexistent/uv/python/bin/python3")
+    (template_repo / "template" / ".venv" / ".gitignore").write_text("*\n")
 
     output_dir = tmp_path / "junk-bake"
     copier.run_copy(
@@ -612,6 +615,17 @@ def test_gitignore_leaves_venv_file_visible(baked_project: Path) -> None:
     (baked_project / ".venv").write_text(".tox/py314")
     result = subprocess.run(
         ["git", "check-ignore", "-q", ".venv"], cwd=baked_project, check=False
+    )
+    # 1 means "not ignored"; any other code means the check itself failed.
+    assert result.returncode == 1
+
+
+def test_own_gitignore_leaves_venv_file_visible() -> None:
+    """This repository's own git doesn't ignore a ``.venv`` file either."""
+    result = subprocess.run(
+        ["git", "check-ignore", "-q", "--no-index", ".venv"],
+        cwd=TEMPLATE_ROOT,
+        check=False,
     )
     # 1 means "not ignored"; any other code means the check itself failed.
     assert result.returncode == 1

@@ -17,9 +17,10 @@ __pycache__
 terraform.tfstate*
 
 # Virtual environments
-# This repository runs no tox, and the `.venv` entry covers a directory from a
-# tool that doesn't ignore its own. Don't copy the entry into
-# `template/.gitignore`, which has none on purpose (ADR 031).
-.venv
+# No `.venv` entry, on purpose (ADR 031). An untracked `.venv` file is a PEP 832
+# redirect file: some tool wrote it to send other tools, uv among them, to an
+# environment of its own. Don't ignore the file. Find the tool that wrote it and
+# change that tool's configuration. A `.venv` directory that uv creates needs no
+# entry, since uv writes a `.gitignore` inside it.
 .venv.*
 venv
