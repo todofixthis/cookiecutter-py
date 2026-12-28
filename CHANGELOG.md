@@ -10,6 +10,16 @@ release workflow tags the merge commit from the top entry, with `X.Y.Z: <theme>`
 changes as the tag's annotation, and publishes a GitHub Release (ADR 017). The tag keeps
 the text as merged; a later edit here changes only what later Renovate PRs quote.
 
+## 2.3.0 - 2026-12-28
+
+No `.venv` redirect files, and a rule for GitHub workflow gotchas
+
+- `pyproject.toml` sets `venv_redirect = false` under `[tool.tox]`. In a project with no `.venv` directory, such as one that keeps uv's environment elsewhere through `UV_PROJECT_ENVIRONMENT`, tox wrote a `.venv` file naming one of its test environments (a PEP 832 redirect file), and uv then synced into that environment from any shell without the variable. tox no longer writes the file. One left by an earlier run stays until deleted. In each checkout, look at `.venv` in the project root: if it is a file, not a directory, delete it. Check the path itself, since a global git ignore file can hide it from `git status`.
+- `.gitignore` gains a comment saying it has no `.venv` entry on purpose (cookiecutter-py ADR 031). If a `.venv` file shows as untracked, don't ignore it: find the tool that wrote it and switch its redirect off in that tool's configuration. If the tool has no such setting, leave the file visible and raise it against that ADR.
+- A new template-owned rule, `.agents/rules/github-workflows.md`, loads when an agent reads a workflow file. It says a new workflow's `workflow_dispatch` can't be fired through the API until the file is on the default branch, and that `actions/delete-package-versions` needs a one-time grant in the package's settings for container, npm and NuGet packages.
+- The `release` skill's caution block for a pre-release opens "Pre-release software", where it said "Alpha software" for a beta or release candidate too.
+- The phx-adr pin moves to 9.3.0, in `build.yml`'s `adrs` job and AGENTS.md. If Renovate's direct bump already moved the project to 9.3.0, these lines don't change.
+
 ## 2.2.0 - 2026-12-15
 
 Renovate's three-day delay, and module v1.3.0
